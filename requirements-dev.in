@@ -1,0 +1,9 @@
+# Development and test dependencies. Compile with:
+#   pip-compile --generate-hashes --allow-unsafe -o requirements-dev.lock requirements-dev.in
+-c requirements.lock
+textual
+tomli-w
+pytest
+pytest-asyncio
+import-linter
+ruff

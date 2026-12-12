@@ -1,0 +1,67 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 nulls0x0
+# Refine's launcher with the evidence for vkBasalt loading and API detection, for one real launch.
+#
+# In a game's Steam launch options, in place of refine-run:
+#     ~/refine/tools/probe/game-probe %command%
+# Deep Rock Galactic, alternating its API between launches:
+#     PROBE_ALTERNATE="-dx11 -dx12" ~/refine/tools/probe/game-probe %command%
+#
+# It runs refine-run as usual, adding the Vulkan loader's layer log, and records
+# every few seconds which libraries each of the game's programs has mapped. When
+# the game exits it writes summary.txt: the vkBasalt layers the loader inserted,
+# the libvkbasalt.so each program mapped, and Refine's launch report for it.
+# Everything goes in ~/.local/state/refine/probe/<time>/. Put refine-run back in
+# the launch options afterwards (turning the game off and on in Refine does it).
+set -u
+root=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
+state="${XDG_STATE_HOME:-$HOME/.local/state}/refine"
+out="$state/probe/$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$out/maps"
+
+extra=()
+if [ -n "${PROBE_ALTERNATE:-}" ]; then
+    read -r -a choices <<< "$PROBE_ALTERNATE"
+    count=$(( $(cat "$state/probe/count" 2>/dev/null || echo 0) + 1 ))
+    echo "$count" > "$state/probe/count"
+    extra=("${choices[$(( (count - 1) % ${#choices[@]} ))]}")
+fi
+printf '%q ' "$@" "${extra[@]}" > "$out/command"; echo >> "$out/command"
+
+game="${SteamGameId:-${SteamAppId:-}}"
+VK_LOADER_DEBUG=layer "$root/refine-run" "$@" "${extra[@]}" 2> "$out/stderr.log" &
+child=$!
+while kill -0 "$child" 2>/dev/null; do
+    for d in /proc/[0-9]*; do
+        [ -r "$d/environ" ] && [ -n "$game" ] || continue
+        { tr '\0' '\n' < "$d/environ"; } 2>/dev/null | grep -qxE "Steam(Game|App)Id=$game" || continue
+        hits=$(awk '{print $6}' "$d/maps" 2>/dev/null | grep -iE '/(d3d8|d3d9|d3d10core|d3d11|d3d12|d3d12core|dxgi|vulkan-1|winevulkan)\.(dll|so)$|libvulkan\.so|libvkbasalt\.so|ld-linux' | sort -u)
+        [ -n "$hits" ] && { echo "exe=$(readlink "$d/exe" 2>/dev/null)"
+                            echo "cmd=$(tr '\0' ' ' < "$d/cmdline" 2>/dev/null | cut -c1-200)"
+                            echo "$hits"; } > "$out/maps/${d#/proc/}"
+    done
+    sleep 3
+done
+wait "$child"; status=$?
+
+{
+    echo "Command: $(cat "$out/command")"
+    echo "Exit status: $status"
+    echo
+    echo "vkBasalt layers the loader inserted:"
+    grep -E 'Insert instance layer' "$out/stderr.log" | grep -iE 'basalt|refine' | sed -E 's/.*layer "([^"]+)" \((.*)\).*/  \1 (\2)/' | sort | uniq -c
+    echo
+    echo "libvkbasalt.so mapped, by program:"
+    for f in "$out"/maps/*; do
+        [ -e "$f" ] || continue
+        lib=$(grep -m1 'libvkbasalt' "$f")
+        bits=$(grep -q 'ld-linux-x86-64' "$f" && echo 64-bit || echo 32-bit)
+        echo "  $(basename "$(sed -n 's/^exe=//p' "$f")") ($bits): ${lib:-none}"
+    done | sort | uniq -c
+    echo
+    report=$(ls -t "$state"/reports/*/*.toml 2>/dev/null | head -1)     # this launch's: the newest
+    echo "Refine's report: ${report:-none}"
+    [ -n "$report" ] && sed 's/^/  /' "$report"
+} > "$out/summary.txt" 2>&1
+exit "$status"

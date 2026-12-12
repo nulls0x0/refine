@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 nulls0x0
+# Refine's game launcher. Steam runs it from a game's launch options:
+#
+#     /path/to/refine/refine-run %command%
+#
+# It must never keep a game from starting: if Refine's Python environment is
+# missing or broken, the game starts exactly as Steam asked.
+
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+CHECKOUT="$(dirname "$SELF")"
+PY="$CHECKOUT/.venv/bin/python"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/refine"
+
+if (($# == 0)); then
+    printf 'refine-run: no command given. In Steam the launch options must end with %%command%%.\n' >&2
+    exit 64
+fi
+
+if [[ ! -x "$PY" ]]; then
+    mkdir -p "$STATE" 2>/dev/null &&
+        printf '%s refine-run: no Python environment in %s; started the game without Refine\n' \
+            "$(date -Is)" "$CHECKOUT" >>"$STATE/launcher-errors.log" 2>/dev/null
+    exec "$@"
+fi
+
+# -I: isolated mode, so nothing in the game's folder or environment can stand in
+# for Refine's own modules. The package is found through the venv's site-packages.
+# If Refine can't even be imported (a broken update), the bootstrap starts the
+# game unchanged; past that point refine.launch keeps the same promise itself.
+exec "$PY" -I -c '
+import os, sys
+try:
+    from refine.launch.main import main
+except BaseException as exc:  # noqa: BLE001
+    try:
+        state = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"), "refine")
+        os.makedirs(state, exist_ok=True)
+        with open(os.path.join(state, "launcher-errors.log"), "a") as log:
+            log.write(f"refine-run: Refine could not be imported ({exc!r}); started the game without Refine\n")
+    except OSError:
+        pass
+    os.execvp(sys.argv[1], sys.argv[1:])
+sys.exit(main(sys.argv[1:]))
+' "$@"

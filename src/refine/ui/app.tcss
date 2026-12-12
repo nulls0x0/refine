@@ -1,0 +1,201 @@
+/* Refine. Designed for 80x24, as Respec. */
+
+Screen {
+    background: $surface;
+}
+
+.title {
+    text-style: bold;
+    color: $accent;
+    padding: 0 1;
+}
+
+.help {
+    color: $text-muted;
+    padding: 0 1 1 1;
+}
+
+.error {
+    color: $error;
+    padding: 0 1;
+}
+
+.warning {
+    color: $warning;
+    padding: 0 1;
+}
+
+.ok {
+    color: $success;
+}
+
+.body {
+    padding: 0 1;
+    height: 1fr;
+}
+
+.buttons {
+    height: auto;
+    padding: 0 1;
+    align-horizontal: right;
+}
+
+.buttons Button {
+    margin-left: 1;
+    min-width: 10;
+}
+
+.dialog {
+    width: 70;
+    max-width: 100%;
+    height: auto;
+    max-height: 90%;
+    border: thick $accent;
+    background: $panel;
+    padding: 0 1;
+}
+
+ModalScreen {
+    align: center middle;
+}
+
+.dialog-title {
+    text-style: bold;
+    padding: 0 0 1 0;
+}
+
+.dialog-body {
+    height: auto;
+    max-height: 16;
+}
+
+Input {
+    margin: 0 1;
+}
+
+RadioSet {
+    margin: 0 1;
+    width: 100%;
+}
+
+SelectionList {
+    margin: 0 1;
+    height: auto;
+    max-height: 8;
+}
+
+/* Lists to choose from (the looks, the extras): a box of line characters,
+   blue with the focus, in place of Textual's "tall" border, whose half-block
+   sides Konsole draws with gaps between rows. */
+RadioSet, SelectionList {
+    border: round $panel-lighten-2;
+}
+
+RadioSet:focus, SelectionList:focus {
+    border: round $border;
+}
+
+/* The menu: one grey line on its right, focused or not (as Respec's main menu:
+   OptionList's own "tall" border is drawn with half-block characters, which
+   Konsole draws with gaps between rows). */
+HomeScreen #menu {
+    width: 24;
+    height: 1fr;
+    border: none;
+    border-right: solid $panel-lighten-2;
+    padding: 1 1 0 1;
+}
+
+HomeScreen #menu:focus {
+    border: none;
+    border-right: solid $panel-lighten-2;
+}
+
+#dashboard {
+    height: 1fr;
+    padding: 0 1;
+}
+
+.panel {
+    height: auto;
+    border: round $panel-lighten-2;
+    padding: 0 1;
+}
+
+/* The settings form: the rows on the left, the help on the right. */
+SettingsScreen #form {
+    width: 1fr;
+    height: 1fr;
+    padding: 0 1;
+}
+
+SettingsScreen #help-pane {
+    width: 28;
+    height: 1fr;
+    border-left: solid $panel-lighten-2;
+    padding: 0 1;
+}
+
+SettingsScreen .group {
+    text-style: bold;
+    color: $accent;
+    margin-top: 1;
+}
+
+SettingsScreen .row {
+    height: 1;
+}
+
+SettingsScreen .row .name {
+    width: 22;
+}
+
+SettingsScreen .row .source {
+    width: 7;
+    color: $text-muted;
+    padding-left: 1;
+}
+
+SettingsScreen .row.-greyed .name, SettingsScreen .row.-greyed .source {
+    color: $text-disabled;
+}
+
+SettingsScreen .row.-greyed {
+    opacity: 70%;
+}
+
+SettingsScreen .row Select {
+    width: 1fr;
+}
+
+SettingsScreen .row Switch {
+    height: 1;
+    border: none;
+    padding: 0;
+    width: 6;
+}
+
+SettingsScreen .with-number {
+    width: 1fr;
+    height: 1;
+}
+
+SettingsScreen Input.number {
+    width: 7;
+    margin: 0 0 0 1;
+}
+
+Input.-refused {
+    color: $error;
+}
+
+ReportsScreen #report-list {
+    height: auto;
+    max-height: 8;
+    margin: 0 1;
+}
+
+ReportsScreen #report-body {
+    height: 1fr;
+    padding: 0 1;
+}

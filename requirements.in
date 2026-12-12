@@ -1,0 +1,4 @@
+# Runtime dependencies of the app and the launcher. Compile to requirements.lock with:
+#   pip-compile --generate-hashes --allow-unsafe -o requirements.lock requirements.in
+textual
+tomli-w

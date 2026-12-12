@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "refine"
+version = "0.1.0"
+description = "Refine: per-game graphics tweaks for Steam games on Linux, through vkBasalt, DXVK and vkd3d-proton"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.13"
+dependencies = ["textual", "tomli-w"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+refine = ["data/*.toml", "ui/*.tcss"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.importlinter]
+root_package = "refine"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "core is pure"
+type = "forbidden"
+source_modules = ["refine.core"]
+forbidden_modules = ["refine.adapters", "refine.launch", "refine.ui", "refine.gui"]
+
+[[tool.importlinter.contracts]]
+name = "the UI never loads the launcher"
+type = "forbidden"
+source_modules = ["refine.ui"]
+forbidden_modules = ["refine.launch"]
+
+[[tool.importlinter.contracts]]
+name = "the launcher starts without Textual or Qt"
+type = "forbidden"
+source_modules = ["refine.launch"]
+forbidden_modules = ["refine.ui", "refine.gui", "textual", "PySide6"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "the KDE app runs without Textual or the launcher"
+type = "forbidden"
+source_modules = ["refine.gui"]
+forbidden_modules = ["refine.launch", "refine.ui", "textual"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# The same families as Respec.
+select = ["E", "F", "W", "I", "B", "ANN", "BLE", "S", "SIM", "SLF", "UP"]
+ignore = [
+    "S603", "S607",   # commands run as argv lists, never through a shell
+    "ANN401",         # Any is used on purpose for parsed TOML and VDF values
+    "S101",           # asserts narrow Optional types for the type checker, not to validate input
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S108", "SLF001", "ANN"]
+"tests/ui/test_gui.py" = ["E402"]   # it looks for PySide6 before importing it

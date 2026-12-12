@@ -1,0 +1,453 @@
+# Every setting Refine offers. The form, the saved files and
+# the launcher all read this table.
+#
+# mechanism: per graphics API, the DXVK config key or vkd3d-proton variable the
+#   setting writes. D3D8 uses DXVK's D3D9 keys and D3D10 its D3D11 keys; D3D12
+#   goes to vkd3d-proton. An API not listed gets nothing from the setting.
+# encode: per mechanism, how a value is written when it isn't written as is.
+# unset_when: the value that writes nothing (the game's own choice).
+# range: per layer, the library releases this setting was checked against.
+# big_picture: "skip" where Steam's quick menu and gamescope do the job.
+
+# The library releases checked so far: DXVK 3.1 and 3.2, vkd3d-proton 3.1.
+[layers.dxvk]
+title = "DXVK"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11"]
+
+[layers.vkd3d]
+title = "vkd3d-proton"
+apis = ["d3d12"]
+
+# vkBasalt works on any Vulkan output: every Proton game, and native Vulkan games. Its
+# settings name their APIs themselves (setting.apis) and write vkBasalt.conf keys.
+[layers.vkbasalt]
+title = "vkBasalt"
+apis = []
+order = ["vibrance", "curves", "refinelgg", "lut", "fxaa", "smaa", "cas", "dls"]   # colour, anti-aliasing, sharpening
+include = "shaders/include"
+reshade = { vibrance = "shaders/sweetfx/Vibrance.fx", curves = "shaders/sweetfx/Curves.fx", refinelgg = "shaders/refine/RefineLiftGammaGain.fx" }
+
+# The vkBasalt release each checked GE-Proton bundles (GE-Proton records none; checked
+# by hand). A GE-Proton not listed counts as unchecked.
+[layers.vkbasalt.ge]
+"GE-Proton11-14" = "0.3.2.10"        # the same file as 11-16's
+"GE-Proton11-16" = "0.3.2.10"
+
+[[setting]]
+id = "texture.anisotropy"
+group = "texture"
+title = "Anisotropic filtering"
+control = "choice"
+choices = [0, 2, 4, 8, 16]
+labels = ["Game's choice", "2x", "4x", "8x", "16x"]
+default = 0
+unset_when = 0
+big_picture = "apply"
+range = { dxvk = ">=3.0,<4.0" }
+mechanism = { d3d8 = "d3d9.samplerAnisotropy", d3d9 = "d3d9.samplerAnisotropy", d3d10 = "d3d11.samplerAnisotropy", d3d11 = "d3d11.samplerAnisotropy" }
+help.what = "Keeps textures seen at an angle, such as floors and roads, sharp instead of blurred."
+help.values = "2x–4x: clearer ground near you. 16x: sharp to the horizon."
+help.cost = "Almost free on any recent graphics card."
+
+[[setting]]
+id = "texture.lod_bias"
+group = "texture"
+title = "Texture LOD bias"
+control = "slider"
+min = -3.0
+max = 3.0
+step = 0.25
+precision = 2
+default = 0.0
+unset_when = 0.0
+big_picture = "apply"
+range = { dxvk = ">=3.0,<4.0" }
+mechanism = { d3d8 = "d3d9.samplerLodBias", d3d9 = "d3d9.samplerLodBias", d3d10 = "d3d11.samplerLodBias", d3d11 = "d3d11.samplerLodBias" }
+help.what = "Shifts which texture detail level the game picks. Negative is sharper, positive is softer."
+help.values = "−0.5 to −1.0: crisper textures, some shimmer on fine patterns. Below −1.5: heavy shimmer. Positive: blurrier, can hide shimmer."
+help.cost = "Negative values read more texture data: a small cost."
+
+[[setting]]
+id = "texture.clamp_negative_lod"
+group = "texture"
+title = "Clamp negative LOD bias"
+control = "switch"
+default = false
+unset_when = false
+big_picture = "apply"
+range = { dxvk = ">=3.0,<4.0" }
+mechanism = { d3d8 = "d3d9.clampNegativeLodBias", d3d9 = "d3d9.clampNegativeLodBias", d3d10 = "d3d11.clampNegativeLodBias", d3d11 = "d3d11.clampNegativeLodBias" }
+encode = { "d3d9.clampNegativeLodBias" = { true = "True" }, "d3d11.clampNegativeLodBias" = { true = "True" } }
+help.what = "Stops the game itself from using a sharper-than-normal texture level, which can cause shimmer."
+help.values = "On: removes the game's own negative bias. Off: the game decides."
+help.cost = "None."
+
+[[setting]]
+id = "pacing.cap"
+group = "pacing"
+title = "Frame cap"
+control = "choice"
+choices = ["off", "display"]
+labels = ["Off", "The display's refresh rate"]
+number = { min = 20, max = 500, precision = 0 }
+default = "off"
+unset_when = "off"
+big_picture = "skip"
+range = { dxvk = ">=3.0,<4.0", vkd3d = ">=3.1,<4.0" }
+mechanism = { d3d8 = "d3d9.maxFrameRate", d3d9 = "d3d9.maxFrameRate", d3d10 = "dxgi.maxFrameRate", d3d11 = "dxgi.maxFrameRate", d3d12 = "VKD3D_FRAME_RATE" }
+help.what = "Limits how many frames a second the game draws."
+help.values = "The display's refresh rate: smooth with no wasted frames. A lower number, such as 60: quieter and cooler."
+help.cost = "Saves power and heat. Can add a little input lag against no cap at all."
+
+[[setting]]
+id = "pacing.vsync"
+group = "pacing"
+title = "VSync"
+control = "choice"
+choices = ["game", "on", "off"]
+labels = ["Game's choice", "On", "Off"]
+default = "game"
+unset_when = "game"
+big_picture = "skip"
+range = { dxvk = ">=3.0,<4.0", vkd3d = ">=3.1,<4.0" }
+mechanism = { d3d8 = "d3d9.presentInterval", d3d9 = "d3d9.presentInterval", d3d10 = "dxgi.syncInterval", d3d11 = "dxgi.syncInterval", d3d12 = "VKD3D_SWAPCHAIN_PRESENT_MODE" }
+encode = { "d3d9.presentInterval" = { on = 1, off = 0 }, "dxgi.syncInterval" = { on = 1, off = 0 }, "VKD3D_SWAPCHAIN_PRESENT_MODE" = { on = "FIFO", off = "IMMEDIATE" } }
+help.what = "Waits for the display before showing each frame, so the picture never tears."
+help.values = "On: no tearing, a little more lag. Off: lowest lag, tearing possible. Game's choice: the game's own setting."
+help.cost = "On can lower the frame rate to a fraction of the refresh rate when the game can't keep up."
+
+[[setting]]
+id = "pacing.latency"
+group = "pacing"
+title = "Low latency"
+control = "choice"
+choices = [0, 1]
+labels = ["Game's choice", "One frame queued"]
+default = 0
+unset_when = 0
+big_picture = "skip"
+range = { dxvk = ">=3.0,<4.0", vkd3d = ">=3.1,<4.0" }
+mechanism = { d3d8 = "d3d9.maxFrameLatency", d3d9 = "d3d9.maxFrameLatency", d3d10 = "dxgi.maxFrameLatency", d3d11 = "dxgi.maxFrameLatency", d3d12 = "VKD3D_SWAPCHAIN_LATENCY_FRAMES" }
+help.what = "How many frames may wait to be shown. Fewer means the picture follows your input sooner."
+help.values = "One frame queued: lowest lag. Game's choice: usually two or three."
+help.cost = "Can lower the frame rate slightly in games that rely on the queue."
+
+[[setting]]
+id = "sharpen.kind"
+group = "sharpen"
+title = "Sharpening"
+layer = "vkbasalt"
+control = "choice"
+choices = ["off", "cas", "dls"]
+labels = ["Off", "CAS", "DLS"]
+default = "off"
+unset_when = "off"
+selects = { cas = "cas", dls = "dls" }
+big_picture = "skip"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "Restores detail that the game's anti-aliasing or upscaling softens. CAS adapts to the image; DLS also removes some grain."
+help.values = "CAS: a clean, even sharpen. DLS: a little stronger, with a denoise control."
+help.cost = "Both are very light."
+
+[[setting]]
+id = "sharpen.cas"
+group = "sharpen"
+title = "CAS strength"
+layer = "vkbasalt"
+effect = "cas"
+key = "casSharpness"
+control = "slider"
+min = 0.0
+max = 1.0
+step = 0.1
+precision = 2
+default = 0.4
+big_picture = "skip"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "How strongly CAS sharpens."
+help.values = "0.3: subtle, removes the soft look of TAA. 0.8 and up: crisp but may add halos and shimmer."
+help.cost = "The same at any strength."
+
+[[setting]]
+id = "sharpen.dls"
+group = "sharpen"
+title = "DLS strength"
+layer = "vkbasalt"
+effect = "dls"
+key = "dlsSharpness"
+control = "slider"
+min = 0.0
+max = 1.0
+step = 0.1
+precision = 2
+default = 0.5
+big_picture = "skip"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "How strongly DLS sharpens."
+help.values = "0.3: subtle. 0.5: vkBasalt's default. 0.8 and up: very crisp."
+help.cost = "The same at any strength."
+
+[[setting]]
+id = "sharpen.dls_denoise"
+group = "sharpen"
+title = "DLS denoise"
+layer = "vkbasalt"
+effect = "dls"
+key = "dlsDenoise"
+control = "slider"
+min = 0.0
+max = 1.0
+step = 0.1
+precision = 2
+default = 0.17
+big_picture = "skip"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "How much grain DLS leaves unsharpened, so film grain and dithering don't get worse."
+help.values = "0: sharpens everything. 0.17: vkBasalt's default. Higher: smoother, softer."
+help.cost = "None."
+
+[[setting]]
+id = "aa.kind"
+group = "aa"
+title = "Anti-aliasing"
+layer = "vkbasalt"
+control = "choice"
+choices = ["off", "fxaa", "smaa"]
+labels = ["Off", "FXAA", "SMAA"]
+default = "off"
+unset_when = "off"
+selects = { fxaa = "fxaa", smaa = "smaa" }
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "Smooths jagged edges after the game has drawn the frame, for games with poor or no anti-aliasing of their own."
+help.values = "FXAA: soft, catches everything, blurs a little. SMAA: sharper edges, misses some."
+help.cost = "FXAA is nearly free. SMAA costs more but is still light."
+
+[[setting]]
+id = "aa.fxaa_subpix"
+group = "aa"
+title = "FXAA sub-pixel smoothing"
+layer = "vkbasalt"
+effect = "fxaa"
+key = "fxaaQualitySubpix"
+control = "slider"
+min = 0.0
+max = 1.0
+step = 0.25
+precision = 2
+default = 0.75
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "How much FXAA smooths detail smaller than a pixel."
+help.values = "0.25: sharper, more shimmer. 0.75: vkBasalt's default. 1.0: softest."
+help.cost = "None."
+
+[[setting]]
+id = "aa.smaa_edges"
+group = "aa"
+title = "SMAA edge detection"
+layer = "vkbasalt"
+effect = "smaa"
+key = "smaaEdgeDetection"
+control = "choice"
+choices = ["luma", "color"]
+labels = ["Brightness", "Colour"]
+default = "luma"
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "What SMAA looks at to find edges."
+help.values = "Brightness: vkBasalt's default, works for most games. Colour: catches edges between colours of equal brightness."
+help.cost = "Colour costs slightly more."
+
+[[setting]]
+id = "aa.smaa_threshold"
+group = "aa"
+title = "SMAA threshold"
+layer = "vkbasalt"
+effect = "smaa"
+key = "smaaThreshold"
+control = "slider"
+min = 0.05
+max = 0.2
+step = 0.05
+precision = 3
+default = 0.05
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "How strong a change counts as an edge."
+help.values = "0.05: vkBasalt's default, smooths the most. 0.15 and up: only strong edges, keeps fine texture."
+help.cost = "Lower finds more edges and costs a little more."
+
+[[setting]]
+id = "aa.smaa_steps"
+group = "aa"
+title = "SMAA search steps"
+layer = "vkbasalt"
+effect = "smaa"
+key = "smaaMaxSearchSteps"
+control = "choice"
+choices = [16, 32, 64]
+labels = ["16", "32", "64"]
+default = 32
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "How far SMAA follows an edge to smooth it."
+help.values = "16: faster. 32: vkBasalt's default. 64: smoothest long edges."
+help.cost = "More steps cost more on high resolutions."
+
+[[setting]]
+id = "colour.vibrance"
+group = "colour"
+title = "Vibrance"
+layer = "vkbasalt"
+effect = "vibrance"
+key = "Vibrance"
+enables = true
+control = "slider"
+min = -1.0
+max = 1.0
+step = 0.05
+precision = 2
+default = 0.0
+unset_when = 0.0
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "Strengthens dull colours more than bright ones, so skin tones stay natural (SweetFX Vibrance)."
+help.values = "0.15–0.3: livelier. Negative: more muted."
+help.cost = "Very light."
+
+[[setting]]
+id = "colour.contrast"
+group = "colour"
+title = "Contrast curve"
+layer = "vkbasalt"
+effect = "curves"
+key = "Contrast"
+enables = true
+control = "slider"
+min = -1.0
+max = 1.0
+step = 0.05
+precision = 2
+default = 0.0
+unset_when = 0.0
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "An S-shaped contrast curve that deepens shadows and brightens highlights without clipping them (SweetFX Curves)."
+help.values = "0.2–0.4: punchier. Negative: flatter, more washed out."
+help.cost = "Very light."
+
+[[setting]]
+id = "colour.lift"
+group = "colour"
+title = "Lift"
+layer = "vkbasalt"
+effect = "refinelgg"
+key = "RefineLift"
+enables = true
+control = "slider"
+min = 0.0
+max = 2.0
+step = 0.05
+precision = 2
+default = 1.0
+unset_when = 1.0
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "Brightens or darkens the shadows (lift, gamma and gain, from SweetFX)."
+help.values = "1.0: unchanged. 0.9 or 1.1: a gentle shift. Beyond 0.7 or 1.3: strong."
+help.cost = "Very light."
+
+[[setting]]
+id = "colour.gamma"
+group = "colour"
+title = "Gamma"
+layer = "vkbasalt"
+effect = "refinelgg"
+key = "RefineGamma"
+enables = true
+control = "slider"
+min = 0.1
+max = 2.0
+step = 0.05
+precision = 2
+default = 1.0
+unset_when = 1.0
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "Brightens or darkens the midtones (lift, gamma and gain, from SweetFX)."
+help.values = "1.0: unchanged. 0.9 or 1.1: a gentle shift. Beyond 0.7 or 1.3: strong."
+help.cost = "Very light."
+
+[[setting]]
+id = "colour.gain"
+group = "colour"
+title = "Gain"
+layer = "vkbasalt"
+effect = "refinelgg"
+key = "RefineGain"
+enables = true
+control = "slider"
+min = 0.0
+max = 2.0
+step = 0.05
+precision = 2
+default = 1.0
+unset_when = 1.0
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "Brightens or darkens the highlights (lift, gamma and gain, from SweetFX)."
+help.values = "1.0: unchanged. 0.9 or 1.1: a gentle shift. Beyond 0.7 or 1.3: strong."
+help.cost = "Very light."
+
+[[setting]]
+id = "colour.lut"
+group = "colour"
+title = "Colour grade"
+layer = "vkbasalt"
+effect = "lut"
+key = "lutFile"
+enables = true
+control = "choice"
+choices = ["none", "warm", "cool", "high-contrast", "faded", "vivid"]
+labels = ["None", "Warm", "Cool", "High contrast", "Faded", "Vivid"]
+default = "none"
+unset_when = "none"
+files = { warm = "luts/warm.cube", cool = "luts/cool.cube", high-contrast = "luts/high-contrast.cube", faded = "luts/faded.cube", vivid = "luts/vivid.cube" }
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "A colour grade made by Refine, applied as a lookup table."
+help.values = "Warm: golden. Cool: blue. High contrast: deeper shadows, brighter highlights. Faded: soft film look. Vivid: richer colour."
+help.cost = "Very light."
+
+[[setting]]
+id = "effects.toggle_key"
+group = "effects"
+title = "Effects on/off key"
+layer = "vkbasalt"
+key = "toggleKey"
+control = "choice"
+choices = ["Home", "End", "F10", "F12", "Scroll_Lock"]
+labels = ["Home", "End", "F10", "F12", "Scroll Lock"]
+default = "Home"
+big_picture = "apply"
+apis = ["d3d8", "d3d9", "d3d10", "d3d11", "d3d12", "vulkan"]
+range = { vkbasalt = ">=0.3,<0.4" }
+help.what = "The key that turns Refine's effects off and on in the game, to compare."
+help.values = "Pick a key the game doesn't use."
+help.cost = "None."

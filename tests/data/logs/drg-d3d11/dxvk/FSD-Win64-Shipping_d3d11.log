@@ -1,0 +1,26 @@
+info:  Creating device:
+info:  NVIDIA GeForce RTX 2060 SUPER:
+info:    Driver   : NVIDIA 620.73.4
+info:  Queues:
+info:    Graphics : (0, 0)
+info:    Transfer : (1, 0)
+info:    Sparse   : (0, 0)
+info:  Memory:
+info:    Heap 0: 8.0 GiB (DEVICE_LOCAL)
+info:    Budget: 6.97 GiB
+info:      Type  1: DEVICE_LOCAL
+info:      Type  2: DEVICE_LOCAL
+info:  [lines 13-317 left out: device features]
+info:  Memory type mask for buffer resources: 0x3b, usage: 0x219ff
+info:  Creating sampler descriptor heap (64 kB)
+info:  Graphics pipeline libraries supported
+info:  Binding model: Descriptor heap
+info:  D3D11InternalCreateDevice: Maximum supported feature level: D3D_FEATURE_LEVEL_12_1
+info:  D3D11InternalCreateDevice: Using feature level D3D_FEATURE_LEVEL_11_0
+info:  Creating resource descriptor heap (8286 kB)
+info:  Creating device:
+info:  NVIDIA GeForce RTX 2060 SUPER:
+info:    Driver   : NVIDIA 620.73.4
+info:  Queues:
+info:    Graphics : (0, 0)
+info:    Transfer : (1, 0)

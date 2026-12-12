@@ -1,0 +1,49 @@
+# The system Refine runs on. The ./refine launcher keeps
+# its own copy of min_version; a unit test checks the two agree.
+
+[platform]
+id = "ubuntu"
+name = "Ubuntu"
+min_version = "26.04"
+arch = "x86_64"
+
+# Valve's Steam package, not the snap or Flatpak.
+steam_package = "steam-launcher"
+
+# KDE Plasma's Wayland session.
+plasma_session = "/usr/share/wayland-sessions/plasma.desktop"
+
+# Steam's own tools that have no toolmanifest.vdf to give them away (Proton and
+# the Steam Linux Runtimes do), never listed as games.
+[steam]
+tool_app_ids = [228980]   # Steamworks Common Redistributables
+
+# Anti-cheats to warn about before turning on a game from Epic's launcher, which can't be complete: parts of the names
+# (in lower case) of the files and folders they come with.
+[epic.anticheat]
+"Easy Anti-Cheat" = ["easyanticheat", "start_protected_game"]
+"BattlEye" = ["battleye", "beservice"]
+"EA anticheat" = ["eaanticheat"]
+"nProtect GameGuard" = ["gameguard"]
+"XIGNCODE3" = ["xigncode"]
+"Anti-Cheat Expert" = ["anticheatexpert"]
+"NetEase anticheat" = ["neacsafe", "neacclient"]
+"EQU8" = ["equ8"]
+"PunkBuster" = ["punkbuster", "pbsvc"]
+"Tencent anticheat" = ["sguard", "tensafe"]
+"UNCHEATER" = ["uncheater"]
+"Nexon Game Security" = ["blackcipher"]
+"Ricochet" = ["randgrid"]
+"FACEIT" = ["faceit"]
+"HoYoKProtect" = ["hoyokprotect", "mhyprot"]
+"An anti-cheat" = ["anticheat", "anti-cheat"]
+
+# Ubuntu packages Refine needs, which install.sh installs with sudo.
+# Refine itself never needs root. install.sh keeps its own copy of
+# this list; a unit test checks the two agree.
+[packages]
+git = "to download Refine and update it"
+python3-venv = "for Refine's Python environment"
+"python3-pyside6.qtwidgets" = "for Refine's KDE app"
+python3-tomli-w = "for Refine's KDE app to save your settings"
+vkbasalt = "for vkBasalt's effects in Valve's Proton and native Vulkan games (GE-Proton has its own)"

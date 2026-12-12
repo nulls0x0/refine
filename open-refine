@@ -1,0 +1,12 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 nulls0x0
+# The Start menu's "Refine": the KDE app. When it can't start (Ubuntu's PySide6
+# isn't installed, say), the terminal app instead, in a Konsole window that
+# stays open after a failure, so its message can be read.
+here=$(dirname "$(readlink -f "$0")")
+if /usr/bin/python3 -c 'import PySide6.QtWidgets, tomli_w' 2>/dev/null && "$here/refine" --gui; then
+    exit
+fi
+exec konsole --separate --hide-menubar -e bash -c '"$1"; code=$?
+if [ "$code" -ne 0 ]; then read -rp "Press Enter to close this window. " _; fi' refine "$here/refine"

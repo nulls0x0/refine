@@ -1,0 +1,96 @@
+018c:info:vkd3d_instance_apply_application_workarounds: Detected SteamAppID 548430
+018c:info:vkd3d_instance_apply_application_workarounds: Application DB JSON hash: 223cafeee92f1be3d9ffa40a8b6447134b61ea6a
+018c:info:vkd3d_get_engine_version_from_static_db: Parsing static application database hash: 4f8a35a295dd60b6f8291dbfe9d23c054f3dd6a0
+018c:info:vkd3d_instance_apply_application_workarounds: Detected Unreal Engine 4.27.2.
+018c:info:vkd3d_instance_apply_application_workarounds: Applying default Unreal Engine workarounds.
+018c:info:vkd3d_instance_apply_application_workarounds: Detected game FSD-Win64-Shipping.exe, adding shader quirks for specific shaders.
+018c:info:vkd3d_instance_apply_application_workarounds: hash 08a323ee81c1e393 : VKD3D_SHADER_QUIRK_FORCE_EXPLICIT_LOD_IN_CONTROL_FLOW
+hash 75dcbd76ee898815 : VKD3D_SHADER_QUIRK_FORCE_EXPLICIT_LOD_IN_CONTROL_FLOW
+hash 6c37b5a66059b751 : VKD3D_SHADER_QUIRK_FORCE_EXPLICIT_LOD_IN_CONTROL_FLOW
+hash af6d07d7b56a3eff : VKD3D_SHADER_QUIRK_FORCE_EXPLICIT_LOD_IN_CONTROL_FLOW
+hash a48ead2a618e12d8 : VKD3D_SHADER_QUIRK_FORCE_EXPLICIT_LOD_IN_CONTROL_FLOW
+hash ebfd864995d3fc07 : VKD3D_SHADER_QUIRK_FORCE_EXPLICIT_LOD_IN_CONTROL_FLOW
+hash cca7b582db60199c : VKD3D_SHADER_QUIRK_FORCE_EXPLICIT_LOD_IN_CONTROL_FLOW
+hash 80070f7c22fa9175 : VKD3D_SHADER_QUIRK_FORCE_PRE_COMPUTE_BARRIER
+
+018c:info:vkd3d_instance_deduce_config_flags_from_environment: shader_cache is used, global_pipeline_cache is enforced.
+018c:info:vkd3d_config_flags_init_once: VKD3D_CONFIG=''.
+018c:info:vkd3d_get_vk_version: vkd3d-proton - applicationVersion: 3.2.0.
+018c:info:vkd3d_instance_init: vkd3d-proton - build: 020fc9441762f67+ (v3.1-102-g020fc9441-GE-Proton(dirty)+).
+018c:info:vkd3d_physical_device_info_init_maint9: Implementation supports eliding QFOT for non-compressed optimal images.
+018c:info:vkd3d_physical_device_info_init_maint10: Implementation can copy depth aspect on compute queue.
+018c:info:vkd3d_physical_device_info_init_maint10: Implementation can copy depth aspect on transfer queue.
+018c:info:vkd3d_physical_device_info_init_maint10: Implementation can copy stencil aspect on compute queue.
+018c:info:vkd3d_memory_info_decide_hvv_usage: Topology: Device heaps are split. Assuming small BAR situation.
+018c:info:vkd3d_memory_info_upload_hvv_memory_properties: Topology: HVV usage is not allowed, using HOST_COHERENT for UPLOAD.
+018c:info:vkd3d_bindless_state_init_heap: VK_EXT_descriptor_heap enabled (32 / 32 size, raw uav counter on).
+018c:info:d3d12_device_caps_init_shader_model: Enabling support for SM 6.6.
+018c:info:d3d12_device_caps_init_shader_model: Enabling support for SM 6.7.
+018c:info:d3d12_device_caps_init_shader_model: Enabling support for SM 6.8.
+018c:info:d3d12_device_caps_init_shader_model: Enabling experimental support for SM 6.9.
+018c:info:d3d12_device_determine_ray_tracing_tier: DXR support enabled.
+018c:info:d3d12_device_determine_ray_tracing_tier: DXR 1.1 support enabled.
+018c:info:d3d12_device_determine_ray_tracing_tier: DXR 1.2 support enabled.
+018c:info:d3d12_device_caps_init_feature_level: DX Ultimate supported!
+018c:info:vkd3d_pipeline_library_init_disk_cache: Remapping VKD3D_SHADER_CACHE to: vkd3d-proton.cache.
+018c:info:vkd3d_pipeline_library_init_disk_cache: Attempting to load disk cache from: vkd3d-proton.cache.
+0248:info:vkd3d_pipeline_library_disk_thread_main: Performing async setup of stream archive ...
+0248:info:vkd3d_pipeline_library_disk_cache_merge: Merging disk caches.
+0248:info:vkd3d_pipeline_library_disk_cache_merge: Read-only cache is out of date, discarding it.
+0248:info:vkd3d_pipeline_library_disk_cache_merge: Successfully promoted write cache to read cache.
+0248:info:vkd3d_pipeline_library_disk_cache_initial_setup: Merging pipeline libraries took 2.357 ms.
+0248:info:vkd3d_pipeline_library_disk_cache_initial_setup: Mapping read-only cache took 0.216 ms.
+0248:info:d3d12_pipeline_library_read_blob_stream_format: Device teardown request received, stopping parse early.
+0248:info:vkd3d_pipeline_library_disk_cache_initial_setup: Parsing stream archive took 0.008 ms.
+0248:info:vkd3d_pipeline_library_disk_thread_main: Done performing async setup of stream archive.
+018c:info:vkd3d_get_vk_version: vkd3d-proton - applicationVersion: 3.2.0.
+018c:info:vkd3d_instance_init: vkd3d-proton - build: 020fc9441762f67+ (v3.1-102-g020fc9441-GE-Proton(dirty)+).
+018c:info:vkd3d_physical_device_info_init_maint9: Implementation supports eliding QFOT for non-compressed optimal images.
+018c:info:vkd3d_physical_device_info_init_maint10: Implementation can copy depth aspect on compute queue.
+018c:info:vkd3d_physical_device_info_init_maint10: Implementation can copy depth aspect on transfer queue.
+018c:info:vkd3d_physical_device_info_init_maint10: Implementation can copy stencil aspect on compute queue.
+018c:info:vkd3d_memory_info_decide_hvv_usage: Topology: Device heaps are split. Assuming small BAR situation.
+018c:info:vkd3d_memory_info_upload_hvv_memory_properties: Topology: HVV usage is not allowed, using HOST_COHERENT for UPLOAD.
+018c:info:vkd3d_bindless_state_init_heap: VK_EXT_descriptor_heap enabled (32 / 32 size, raw uav counter on).
+018c:info:d3d12_device_caps_init_shader_model: Enabling support for SM 6.6.
+018c:info:d3d12_device_caps_init_shader_model: Enabling support for SM 6.7.
+018c:info:d3d12_device_caps_init_shader_model: Enabling support for SM 6.8.
+018c:info:d3d12_device_caps_init_shader_model: Enabling experimental support for SM 6.9.
+018c:info:d3d12_device_determine_ray_tracing_tier: DXR support enabled.
+018c:info:d3d12_device_determine_ray_tracing_tier: DXR 1.1 support enabled.
+018c:info:d3d12_device_determine_ray_tracing_tier: DXR 1.2 support enabled.
+018c:info:d3d12_device_caps_init_feature_level: DX Ultimate supported!
+018c:info:vkd3d_pipeline_library_init_disk_cache: Remapping VKD3D_SHADER_CACHE to: vkd3d-proton.cache.
+018c:info:vkd3d_pipeline_library_init_disk_cache: Attempting to load disk cache from: vkd3d-proton.cache.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Performing async setup of stream archive ...
+0270:info:vkd3d_pipeline_library_disk_cache_merge: No write cache exists. No need to merge any disk caches.
+0270:info:vkd3d_pipeline_library_disk_cache_initial_setup: Merging pipeline libraries took 0.285 ms.
+0270:info:vkd3d_pipeline_library_disk_cache_initial_setup: Mapping read-only cache took 0.286 ms.
+0270:info:vkd3d_pipeline_library_disk_cache_initial_setup: Parsing stream archive took 3.243 ms.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Done performing async setup of stream archive.
+018c:info:dxgi_vk_swap_chain_init: Creating swapchain (2560 x 1440), BufferCount = 3.
+018c:info:dxgi_vk_swap_chain_init_sync_objects: Ensure maximum latency of 3 frames with KHR_present_wait.
+018c:info:dxgi_vk_swap_chain_init_sleep_state: Timer interval is 1.0 ms.
+0278:info:dxgi_vk_swap_chain_recreate_swapchain_in_present_task: Got 4 swapchain images.
+0278:info:dxgi_vk_swap_chain_recreate_swapchain_in_present_task: Got 4 swapchain images.
+0290:info:dxgi_vk_swap_chain_SetTargetFrameRate: Set target frame rate to 144.0 FPS.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Pipeline cache marked dirty. Flush is scheduled.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Flushing disk cache (wakeup counter since last flush = 16). It seems like application has stopped creating new PSOs for the time being.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Pipeline cache marked dirty. Flush is scheduled.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Flushing disk cache (wakeup counter since last flush = 9). It seems like application has stopped creating new PSOs for the time being.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Pipeline cache marked dirty. Flush is scheduled.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Flushing disk cache (wakeup counter since last flush = 9). It seems like application has stopped creating new PSOs for the time being.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Pipeline cache marked dirty. Flush is scheduled.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Flushing disk cache (wakeup counter since last flush = 3). It seems like application has stopped creating new PSOs for the time being.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Pipeline cache marked dirty. Flush is scheduled.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Flushing disk cache (wakeup counter since last flush = 3). It seems like application has stopped creating new PSOs for the time being.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Pipeline cache marked dirty. Flush is scheduled.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Flushing disk cache (wakeup counter since last flush = 2). It seems like application has stopped creating new PSOs for the time being.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Pipeline cache marked dirty. Flush is scheduled.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Flushing disk cache (wakeup counter since last flush = 13). It seems like application has stopped creating new PSOs for the time being.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Pipeline cache marked dirty. Flush is scheduled.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Flushing disk cache (wakeup counter since last flush = 41). It seems like application has stopped creating new PSOs for the time being.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Pipeline cache marked dirty. Flush is scheduled.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Flushing disk cache (wakeup counter since last flush = 3). It seems like application has stopped creating new PSOs for the time being.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Pipeline cache marked dirty. Flush is scheduled.
+0270:info:vkd3d_pipeline_library_disk_thread_main: Flushing disk cache (wakeup counter since last flush = 12). It seems like application has stopped creating new PSOs for the time being.

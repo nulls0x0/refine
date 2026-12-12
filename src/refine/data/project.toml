@@ -1,0 +1,5 @@
+# Where Refine is published: the one place that names it (refine.core.project). install.sh and
+# README.md carry copies, because they're read before Refine is downloaded. Change these with
+# tools/set-repo.py, which changes the copies too; a unit test finds a copy out of step.
+repo = "https://github.com/nulls0x0/refine.git"
+raw = "https://raw.githubusercontent.com/nulls0x0/refine/main"   # main's files, one by one
