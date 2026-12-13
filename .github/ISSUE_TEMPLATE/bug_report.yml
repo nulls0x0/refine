@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 nulls0x0
+#
+# The form GitHub shows for a new problem report.
+
+name: Something went wrong
+description: A game's settings don't apply, a game turns amber or red, or Refine itself fails.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting it. The answers below help find the cause quickly.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you set, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: The game
+      description: Its name, where it's from (Steam or Epic), and the Proton version if it's a Windows game.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it run?
+      options: [On the Plasma desktop, In Steam Big Picture, Both]
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: The computer
+      description: Ubuntu release and graphics card (for example "Ubuntu 26.04 LTS, Radeon RX 7800 XT").
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: The launch report
+      description: |
+        In Refine, open the game and press **R**: paste the last launch report here. Attach the game's
+        settings file, `~/.config/refine/games/<id>.toml`, if you changed it by hand.
+  - type: input
+    id: version
+    attributes:
+      label: Refine version
+      description: What `git -C /opt/refine log -1 --format=%h` shows in a terminal.

@@ -1,8 +1,10 @@
 # Refine
 
-Per-game graphics tweaks for Steam and Epic games on Linux (sharpening, anti-aliasing, colour, texture filtering and frame pacing), through vkBasalt, DXVK and vkd3d-proton. For machines set up with Respec.
+Per-game graphics tweaks for Steam and Epic games on Linux (sharpening, anti-aliasing, colour, texture filtering and frame pacing), through vkBasalt, DXVK and vkd3d-proton. For machines set up with [Respec](https://nulls0x0.github.io/respec/), which installs Refine and keeps it up to date.
 
-[docs/design.md](docs/design.md) says how Refine is built.
+![Refine's window: a game's texture filtering, frame pacing, sharpening and anti-aliasing settings](docs/screenshots/refine.png)
+
+[The video](https://www.youtube.com/@Gr4ym3r) on the Gr4ym3r Linux gaming channel shows Respec and Refine at work. [docs/design.md](docs/design.md) says how Refine is built.
 
 ## Installing
 
