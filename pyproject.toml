@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "refine"
-version = "0.1.0"
+version = "1.0.0"
 description = "Refine: per-game graphics tweaks for Steam games on Linux, through vkBasalt, DXVK and vkd3d-proton"
 readme = "README.md"
 license = "GPL-3.0-or-later"
