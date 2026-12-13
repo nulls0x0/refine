@@ -4,7 +4,7 @@ Per-game graphics tweaks for Steam and Epic games on Linux (sharpening, anti-ali
 
 ![Refine's window: a game's texture filtering, frame pacing, sharpening and anti-aliasing settings](docs/screenshots/refine.png)
 
-[The video](https://www.youtube.com/@Gr4ym3r) on the Gr4ym3r Linux gaming channel shows Respec and Refine at work. [docs/design.md](docs/design.md) says how Refine is built.
+[The video](https://www.youtube.com/@Gr4ym3r) on the Gr4ym3r Linux gaming channel shows Respec and Refine at work. [The user guide](docs/user-guide.md) goes through the app page by page, with screenshots, and [docs/design.md](docs/design.md) says how Refine is built.
 
 ## Installing
 
